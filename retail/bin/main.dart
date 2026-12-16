@@ -288,7 +288,7 @@ Map<String, int> createNewOrder(
     };
   }
 
-  double totalPrice = selectedProduct.price + orderQuantity;
+  double totalPrice = selectedProduct.price * orderQuantity;
 
   // Create order
   Order newOrder = Order(
@@ -375,7 +375,7 @@ void viewSalesReport(List<Order> orders, List<Customer> customers) {
     print('(No customers)');
   } else {
     for (var customer in customers) {
-      print('${customer.name}: \$${customer.phone}');
+      print('${customer.name}: \$${customer.totalSpent}');
     }
   }
 
